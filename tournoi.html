@@ -370,5 +370,16 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
 })();
 </script>
 
+<script>
+// statistiques de visites (anonymes, sans cookie) -> onglet « Visites » du Google Sheet
+(function(){try{
+  var id='';try{id=localStorage.getItem('bp_v');if(!id){id=Math.random().toString(36).slice(2,10);localStorage.setItem('bp_v',id);}}catch(e){}
+  var q=new URLSearchParams(location.search), ua=navigator.userAgent, s=q.get('src');
+  if(!s){ if(/Instagram/i.test(ua)) s='Instagram'; else if(document.referrer && document.referrer.indexOf(location.host)<0){ try{s=new URL(document.referrer).hostname.replace(/^www\./,'');}catch(e){} } }
+  if(!s && document.referrer && document.referrer.indexOf(location.host)>=0) s='navigation sur le site';
+  var m=/Mobi|Android|iPhone/i.test(ua)?'Téléphone':'Ordinateur';
+  fetch('https://script.google.com/macros/s/AKfycbzgsO3cBDK71QY77CN9qFgOQ6XcenIs1CEHAL7LQExqYbl_uDb7TifugWt9Zg8d4om-Cw/exec?v=1&p='+encodeURIComponent(location.pathname)+'&s='+encodeURIComponent(s||'direct')+'&m='+encodeURIComponent(m)+'&id='+id,{mode:'no-cors'});
+}catch(e){}})();
+</script>
 </body>
 </html>

@@ -263,7 +263,6 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
     <div class="wrap">
       <h2>La suite</h2>
       <p class="intro">Après ce premier tournoi, on veut organiser des éditions régulières ouvertes à toutes les écoles de Lille, avec un classement entre écoles au fil de l'année. Tu es dans une école, un BDE ou une entreprise et tu veux ton propre tournoi ? Écris-nous sur Instagram.</p>
-      <p class="sign">Break Point est organisé par Assouad et Noé.</p>
     </div>
   </section>
 </main>
@@ -274,5 +273,16 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
     <span class="f-links"><a href="/">Break Point</a><a href="https://www.instagram.com/breakpoint_lille/" target="_blank" rel="noopener">@breakpoint_lille</a></span>
   </div>
 </footer>
+<script>
+// statistiques de visites (anonymes, sans cookie) -> onglet « Visites » du Google Sheet
+(function(){try{
+  var id='';try{id=localStorage.getItem('bp_v');if(!id){id=Math.random().toString(36).slice(2,10);localStorage.setItem('bp_v',id);}}catch(e){}
+  var q=new URLSearchParams(location.search), ua=navigator.userAgent, s=q.get('src');
+  if(!s){ if(/Instagram/i.test(ua)) s='Instagram'; else if(document.referrer && document.referrer.indexOf(location.host)<0){ try{s=new URL(document.referrer).hostname.replace(/^www\./,'');}catch(e){} } }
+  if(!s && document.referrer && document.referrer.indexOf(location.host)>=0) s='navigation sur le site';
+  var m=/Mobi|Android|iPhone/i.test(ua)?'Téléphone':'Ordinateur';
+  fetch('https://script.google.com/macros/s/AKfycbzgsO3cBDK71QY77CN9qFgOQ6XcenIs1CEHAL7LQExqYbl_uDb7TifugWt9Zg8d4om-Cw/exec?v=1&p='+encodeURIComponent(location.pathname)+'&s='+encodeURIComponent(s||'direct')+'&m='+encodeURIComponent(m)+'&id='+id,{mode:'no-cors'});
+}catch(e){}})();
+</script>
 </body>
 </html>
