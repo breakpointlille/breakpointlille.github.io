@@ -140,6 +140,13 @@ footer a{color:var(--lime);text-decoration:none;font-weight:600}
   .big{font-size:60px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+header nav{align-items:center}
+header nav a[aria-current]{color:var(--lime);opacity:1}
+.nav-cta{background:var(--lime);color:var(--navy)!important;opacity:1!important;border-radius:99px;padding:6px 14px;font-weight:700}
+@media (max-width:820px){header nav{display:flex!important;gap:14px;font-size:13px}.nav-wide{display:none}}
+@media (max-width:380px){.logo{font-size:22px}header nav{gap:10px}}
+.f-links{display:flex;gap:18px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -148,9 +155,10 @@ footer a{color:var(--lime);text-decoration:none;font-weight:600}
   <div class="wrap">
     <a class="logo" href="#top">BREAK <span>POINT</span></a>
     <nav>
-      <a href="#inscription">S'inscrire</a>
-      <a href="#tournois">Tournois</a>
-      <a href="#faq">Questions</a>
+      <a href="/projet">Le projet</a>
+      <a href="#tournois" class="nav-wide">Tournois</a>
+      <a href="#faq" class="nav-wide">Questions</a>
+      <a href="#inscription" class="nav-cta">S'inscrire</a>
     </nav>
   </div>
 </header>
@@ -292,7 +300,7 @@ footer a{color:var(--lime);text-decoration:none;font-weight:600}
 <footer>
   <div class="wrap">
     <span class="logo">BREAK <span style="color:var(--lime)">POINT</span></span>
-    <a href="https://www.instagram.com/breakpoint_lille/" target="_blank" rel="noopener">@breakpoint_lille</a>
+    <span class="f-links"><a href="/projet">Le projet</a><a href="https://www.instagram.com/breakpoint_lille/" target="_blank" rel="noopener">@breakpoint_lille</a></span>
   </div>
 </footer>
 
