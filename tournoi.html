@@ -211,7 +211,7 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
   <section class="block" id="inscription">
     <div class="wrap">
       <h2>Préinscription</h2>
-      <p class="intro">Tu viens avec quelqu'un ou tout seul ? Si tu n'as pas de binôme, inscris-toi en solo : on t'associe avec un autre joueur. Rien à payer maintenant : on t'envoie le lien de paiement sur WhatsApp, et ta place est confirmée une fois payée.</p>
+      <p class="intro">Tu viens avec quelqu'un ou tout seul ? Si tu n'as pas de binôme, inscris-toi en solo : on t'associe avec un autre joueur. Rien à payer maintenant : on t'envoie le lien de paiement par e-mail, et ta place est confirmée une fois payée.</p>
 
       <form class="signup" id="form" novalidate>
         <div class="step-label">1 · Tu as un binôme ?</div>
@@ -232,7 +232,7 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
 <div class="fieldset-title">Toi</div>
 <div class="field"><label for="p1-name">Prénom et nom</label><input id="p1-name" autocomplete="off" placeholder="Léa Martin" maxlength="80"></div>
 <div class="field"><label for="p1-classe">Classe</label><input id="p1-classe" placeholder="B1, B2…" maxlength="40"></div>
-<div class="field"><label for="p1-phone">Téléphone WhatsApp</label><input id="p1-phone" type="tel" inputmode="tel" placeholder="06 12 34 56 78" maxlength="20"></div>
+<div class="field"><label for="p1-phone">Téléphone</label><input id="p1-phone" type="tel" inputmode="tel" placeholder="06 12 34 56 78" maxlength="20"></div>
 <div class="field"><label for="p1-email">E-mail</label><input id="p1-email" type="email" inputmode="email" autocomplete="email" placeholder="lea.martin@email.com" maxlength="120"></div>
 <div class="field"><label for="p1-insta">Instagram (facultatif)</label><input id="p1-insta" placeholder="@pseudo" maxlength="40"></div>
 <div class="field"><label for="p1-level">Niveau</label><select id="p1-level"><option>Jamais joué</option><option>Débutant</option><option>Intermédiaire</option><option>Confirmé</option></select></div>
@@ -240,7 +240,7 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
 <div class="fieldset-title duo-only">Ton binôme</div>
 <div class="field duo-only"><label for="p2-name">Prénom et nom</label><input id="p2-name" autocomplete="off" placeholder="Hugo Petit" maxlength="80"></div>
 <div class="field duo-only"><label for="p2-classe">Classe</label><input id="p2-classe" placeholder="B1, B2…" maxlength="40"></div>
-<div class="field duo-only"><label for="p2-phone">Téléphone WhatsApp (facultatif)</label><input id="p2-phone" type="tel" inputmode="tel" placeholder="06 98 76 54 32" maxlength="20"></div>
+<div class="field duo-only"><label for="p2-phone">Téléphone (facultatif)</label><input id="p2-phone" type="tel" inputmode="tel" placeholder="06 98 76 54 32" maxlength="20"></div>
 <div class="field duo-only"><label for="p2-email">E-mail</label><input id="p2-email" type="email" inputmode="email" placeholder="hugo.petit@email.com" maxlength="120"></div>
 <div class="field duo-only"><label for="p2-insta">Instagram (facultatif)</label><input id="p2-insta" placeholder="@pseudo" maxlength="40"></div>
 <div class="field duo-only"><label for="p2-level">Niveau</label><select id="p2-level"><option>Jamais joué</option><option>Débutant</option><option>Intermédiaire</option><option>Confirmé</option></select></div>
@@ -286,7 +286,7 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
       <h2>Questions</h2>
       <div class="faq">
         <details><summary>Je n'ai pas de binôme, je peux venir ?</summary><p>Oui. Inscris-toi en solo et on t'associe avec un autre joueur solo avant le tournoi.</p></details>
-        <details><summary>Comment je paie ?</summary><p>Après ta préinscription, on t'envoie un lien de paiement sur WhatsApp (18 € par joueur). Ta place est confirmée une fois le paiement reçu.</p></details>
+        <details><summary>Comment je paie ?</summary><p>Après ta préinscription, on t'envoie un lien de paiement par e-mail (18 € par joueur). Ta place est confirmée une fois le paiement reçu.</p></details>
         <details><summary>Je n'ai jamais joué au padel.</summary><p>Aucun souci, c'est ouvert à tous les niveaux. On t'explique les règles sur place.</p></details>
         <details><summary>Je n'ai pas de raquette.</summary><p>Pas besoin, la raquette est incluse dans le prix et on te la prête sur place. Les balles sont neuves et fournies.</p></details>
         <details><summary>Que comprend le prix ?</summary><p>18 € par joueur : l'accès au tournoi, le prêt d'une raquette, les balles neuves et une boisson offerte (bière pression ou soft). Ensuite, -10 % sur tout ce que tu commandes au bar du club, boissons et nourriture.</p></details>
@@ -354,8 +354,8 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
     if(loaded && left < n){ msg(left<=0 ? 'Le tournoi est complet.' : 'Il ne reste qu\'une place : seulement un joueur solo peut encore s\'inscrire.', false); render(); return; }
     const need = ['p1-name','p1-classe','p1-phone','p1-email'].concat(m==='duo'?['p2-name','p2-classe','p2-email']:[]);
     const empty = need.filter(id=>!v(id));
-    if(empty.length){ msg('Remplis ton nom, ta classe, ton numéro WhatsApp et ton e-mail'+(m==='duo'?', ainsi que le nom, la classe et l\'e-mail de ton binôme':'')+'.', false); $(empty[0]).focus(); return; }
-    if(v('p1-phone').replace(/\D/g,'').length < 9){ msg('Vérifie ton numéro WhatsApp.', false); $('p1-phone').focus(); return; }
+    if(empty.length){ msg('Remplis ton nom, ta classe, ton numéro de téléphone et ton e-mail'+(m==='duo'?', ainsi que le nom, la classe et l\'e-mail de ton binôme':'')+'.', false); $(empty[0]).focus(); return; }
+    if(v('p1-phone').replace(/\D/g,'').length < 9){ msg('Vérifie ton numéro de téléphone.', false); $('p1-phone').focus(); return; }
     const badMail = (m==='duo'?['p1-email','p2-email']:['p1-email']).find(id=>!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v(id)));
     if(badMail){ msg('Vérifie l\'adresse e-mail.', false); $(badMail).focus(); return; }
     sending = true; render();
@@ -363,7 +363,7 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
     fetch(API, {method:'POST', body, credentials:'omit'}).then(r=>r.json()).then(d=>{
       sending = false; apply(d);
       if(d.ok){
-        msg(m==='duo' ? 'C\'est noté, vos 2 places sont réservées 🎾 On t\'envoie le lien de paiement (36 €) sur WhatsApp. Les places sont confirmées une fois payées. Un e-mail de confirmation vient de vous être envoyé.' : 'C\'est noté, ta place est réservée 🎾 On te trouve un partenaire et on t\'envoie le lien de paiement (18 €) sur WhatsApp. Un e-mail de confirmation vient de t\'être envoyé.', true);
+        msg(m==='duo' ? 'C\'est noté, vos 2 places sont réservées 🎾 On t\'envoie le lien de paiement (36 €) par e-mail. Les places sont confirmées une fois payées. Un e-mail de confirmation vient de vous être envoyé.' : 'C\'est noté, ta place est réservée 🎾 On te trouve un partenaire et on t\'envoie le lien de paiement (18 €) par e-mail. Un e-mail de confirmation vient de t\'être envoyé.', true);
         document.querySelectorAll('#fields input').forEach(i=>i.value='');
       } else if(d.error==='full'){ msg('Désolé, il n\'y a plus assez de places.', false); }
       else { msg('Il manque des informations, vérifie le formulaire.', false); }
