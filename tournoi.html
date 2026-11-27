@@ -233,6 +233,7 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
 <div class="field"><label for="p1-name">Prénom et nom</label><input id="p1-name" autocomplete="off" placeholder="Léa Martin" maxlength="80"></div>
 <div class="field"><label for="p1-classe">Classe</label><input id="p1-classe" placeholder="B1, B2…" maxlength="40"></div>
 <div class="field"><label for="p1-phone">Téléphone WhatsApp</label><input id="p1-phone" type="tel" inputmode="tel" placeholder="06 12 34 56 78" maxlength="20"></div>
+<div class="field"><label for="p1-email">E-mail</label><input id="p1-email" type="email" inputmode="email" autocomplete="email" placeholder="lea.martin@email.com" maxlength="120"></div>
 <div class="field"><label for="p1-insta">Instagram (facultatif)</label><input id="p1-insta" placeholder="@pseudo" maxlength="40"></div>
 <div class="field"><label for="p1-level">Niveau</label><select id="p1-level"><option>Jamais joué</option><option>Débutant</option><option>Intermédiaire</option><option>Confirmé</option></select></div>
 <div class="field"><label for="p1-racket">Raquette</label><select id="p1-racket"><option>J'ai besoin d'une raquette</option><option>J'ai ma raquette</option></select></div>
@@ -240,6 +241,7 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
 <div class="field duo-only"><label for="p2-name">Prénom et nom</label><input id="p2-name" autocomplete="off" placeholder="Hugo Petit" maxlength="80"></div>
 <div class="field duo-only"><label for="p2-classe">Classe</label><input id="p2-classe" placeholder="B1, B2…" maxlength="40"></div>
 <div class="field duo-only"><label for="p2-phone">Téléphone WhatsApp (facultatif)</label><input id="p2-phone" type="tel" inputmode="tel" placeholder="06 98 76 54 32" maxlength="20"></div>
+<div class="field duo-only"><label for="p2-email">E-mail</label><input id="p2-email" type="email" inputmode="email" placeholder="hugo.petit@email.com" maxlength="120"></div>
 <div class="field duo-only"><label for="p2-insta">Instagram (facultatif)</label><input id="p2-insta" placeholder="@pseudo" maxlength="40"></div>
 <div class="field duo-only"><label for="p2-level">Niveau</label><select id="p2-level"><option>Jamais joué</option><option>Débutant</option><option>Intermédiaire</option><option>Confirmé</option></select></div>
 <div class="field duo-only"><label for="p2-racket">Raquette</label><select id="p2-racket"><option>J'ai besoin d'une raquette</option><option>J'ai ma raquette</option></select></div>
@@ -300,7 +302,7 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
 <footer>
   <div class="wrap">
     <span class="logo">BREAK <span style="color:var(--lime)">POINT</span></span>
-    <span class="f-links"><a href="/">Break Point</a><a href="https://www.instagram.com/breakpoint_lille/" target="_blank" rel="noopener">@breakpoint_lille</a></span>
+    <span class="f-links"><a href="/">Break Point</a><a href="https://www.instagram.com/breakpoint_lille/" target="_blank" rel="noopener">@breakpoint_lille</a><a href="mailto:contact@breakpointlille.com">contact@breakpointlille.com</a></span>
   </div>
 </footer>
 
@@ -344,27 +346,29 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
   function msg(text, ok){ const m=$('form-msg'); m.hidden=false; m.className='msg '+(ok?'ok':'err'); m.textContent=text; }
   document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',()=>{ $('form-msg').hidden=true; render(); }));
   const v = id => $(id).value.trim();
-  const player = p => ({name:v(p+'-name'), classe:v(p+'-classe'), phone:v(p+'-phone'), insta:v(p+'-insta'), level:v(p+'-level'), racket:v(p+'-racket')});
+  const player = p => ({name:v(p+'-name'), classe:v(p+'-classe'), phone:v(p+'-phone'), email:v(p+'-email').toLowerCase(), insta:v(p+'-insta'), level:v(p+'-level'), racket:v(p+'-racket')});
 
   $('form').addEventListener('submit', e=>{
     e.preventDefault(); if(sending) return;
     const m = mode(), n = m==='duo'?2:1, left = CAP - st.taken;
     if(loaded && left < n){ msg(left<=0 ? 'Le tournoi est complet.' : 'Il ne reste qu\'une place : seulement un joueur solo peut encore s\'inscrire.', false); render(); return; }
-    const need = ['p1-name','p1-classe','p1-phone'].concat(m==='duo'?['p2-name','p2-classe']:[]);
+    const need = ['p1-name','p1-classe','p1-phone','p1-email'].concat(m==='duo'?['p2-name','p2-classe','p2-email']:[]);
     const empty = need.filter(id=>!v(id));
-    if(empty.length){ msg('Remplis ton nom, ta classe et ton numéro WhatsApp'+(m==='duo'?', ainsi que le nom et la classe de ton binôme':'')+'.', false); $(empty[0]).focus(); return; }
+    if(empty.length){ msg('Remplis ton nom, ta classe, ton numéro WhatsApp et ton e-mail'+(m==='duo'?', ainsi que le nom, la classe et l\'e-mail de ton binôme':'')+'.', false); $(empty[0]).focus(); return; }
     if(v('p1-phone').replace(/\D/g,'').length < 9){ msg('Vérifie ton numéro WhatsApp.', false); $('p1-phone').focus(); return; }
+    const badMail = (m==='duo'?['p1-email','p2-email']:['p1-email']).find(id=>!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v(id)));
+    if(badMail){ msg('Vérifie l\'adresse e-mail.', false); $(badMail).focus(); return; }
     sending = true; render();
     const body = JSON.stringify({mode:m, p1:player('p1'), p2:m==='duo'?player('p2'):null, website:v('website')});
     fetch(API, {method:'POST', body, credentials:'omit'}).then(r=>r.json()).then(d=>{
       sending = false; apply(d);
       if(d.ok){
-        msg(m==='duo' ? 'C\'est noté, vos 2 places sont réservées 🎾 On t\'envoie le lien de paiement (36 €) sur WhatsApp. Les places sont confirmées une fois payées.' : 'C\'est noté, ta place est réservée 🎾 On te trouve un partenaire et on t\'envoie le lien de paiement (18 €) sur WhatsApp.', true);
+        msg(m==='duo' ? 'C\'est noté, vos 2 places sont réservées 🎾 On t\'envoie le lien de paiement (36 €) sur WhatsApp. Les places sont confirmées une fois payées. Un e-mail de confirmation vient de vous être envoyé.' : 'C\'est noté, ta place est réservée 🎾 On te trouve un partenaire et on t\'envoie le lien de paiement (18 €) sur WhatsApp. Un e-mail de confirmation vient de t\'être envoyé.', true);
         document.querySelectorAll('#fields input').forEach(i=>i.value='');
       } else if(d.error==='full'){ msg('Désolé, il n\'y a plus assez de places.', false); }
       else { msg('Il manque des informations, vérifie le formulaire.', false); }
       render();
-    }).catch(()=>{ sending = false; render(); msg('Problème de connexion. Réessaie, ou écris-nous sur Instagram @breakpoint_lille.', false); });
+    }).catch(()=>{ sending = false; render(); msg('Problème de connexion. Réessaie, ou écris-nous à contact@breakpointlille.com ou sur Instagram @breakpoint_lille.', false); });
   });
   render(); refresh(); setInterval(refresh, 30000);
 })();
