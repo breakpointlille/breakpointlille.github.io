@@ -41,6 +41,9 @@ header nav a:hover{opacity:1;color:var(--lime)}
 .hero{padding-block:48px 32px}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lime-ink)}
 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(200,224,74,.35)}
+.eyebrow .dot{animation:bp-pulse 1.6s ease-in-out infinite}
+@keyframes bp-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 3px rgba(200,224,74,.45)}50%{transform:scale(1.35);box-shadow:0 0 0 8px rgba(200,224,74,0)}}
+@media (prefers-reduced-motion:reduce){.eyebrow .dot{animation:none}}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start;margin-top:14px}
 .hero h1{font-size:clamp(44px,8vw,88px);font-weight:700}
 .hero .sub{font-size:20px;font-weight:700;color:var(--lime-ink);margin:12px 0 6px}
