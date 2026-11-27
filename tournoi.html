@@ -101,6 +101,9 @@ section.block .intro{color:var(--muted);margin:8px 0 0;max-width:60ch}
 .field input:focus{border-color:var(--navy);outline:none}
 .fieldset-title{grid-column:1/-1;font-weight:700;margin-top:6px;border-top:1px dashed var(--line);padding-top:14px}
 .fieldset-title:first-child{border:0;padding-top:0;margin-top:0}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:22px;font-size:14px;line-height:1.45}
+.consent input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--navy)}
+.consent a{font-weight:600}
 .summary{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 .summary .total{font-size:15px;color:var(--muted)}
 .summary .total b{font-family:var(--display);font-size:34px;color:var(--ink);font-weight:700;margin-left:6px}
@@ -248,6 +251,8 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
 <div class="hp" aria-hidden="true"><label>Site web<input id="website" tabindex="-1" autocomplete="off"></label></div>
 </div>
 
+        <label class="consent"><input type="checkbox" id="consent"> <span>J'ai lu et j'accepte le <a href="/reglement" target="_blank">règlement du tournoi</a> (remboursement, responsabilité, photos, données personnelles)<span class="duo-only"> et je le transmets à mon binôme</span>.</span></label>
+
         <div class="summary">
           <div class="total">À payer plus tard<b id="total">36 €</b></div>
           <button class="btn btn-navy" type="submit" id="pay">Réserver nos places</button>
@@ -302,7 +307,7 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
 <footer>
   <div class="wrap">
     <span class="logo">BREAK <span style="color:var(--lime)">POINT</span></span>
-    <span class="f-links"><a href="/">Break Point</a><a href="https://www.instagram.com/breakpoint_lille/" target="_blank" rel="noopener">@breakpoint_lille</a><a href="mailto:contact@breakpointlille.com">contact@breakpointlille.com</a></span>
+    <span class="f-links"><a href="/">Break Point</a><a href="https://www.instagram.com/breakpoint_lille/" target="_blank" rel="noopener">@breakpoint_lille</a><a href="mailto:contact@breakpointlille.com">contact@breakpointlille.com</a><a href="/reglement">Règlement</a></span>
   </div>
 </footer>
 
@@ -358,13 +363,14 @@ header nav a[aria-current]{color:var(--lime);opacity:1}
     if(v('p1-phone').replace(/\D/g,'').length < 9){ msg('Vérifie ton numéro de téléphone.', false); $('p1-phone').focus(); return; }
     const badMail = (m==='duo'?['p1-email','p2-email']:['p1-email']).find(id=>!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v(id)));
     if(badMail){ msg('Vérifie l\'adresse e-mail.', false); $(badMail).focus(); return; }
+    if(!$('consent').checked){ msg('Coche la case pour accepter le règlement du tournoi.', false); $('consent').focus(); return; }
     sending = true; render();
     const body = JSON.stringify({mode:m, p1:player('p1'), p2:m==='duo'?player('p2'):null, website:v('website')});
     fetch(API, {method:'POST', body, credentials:'omit'}).then(r=>r.json()).then(d=>{
       sending = false; apply(d);
       if(d.ok){
         msg(m==='duo' ? 'C\'est noté, vos 2 places sont réservées 🎾 On t\'envoie le lien de paiement (36 €) par e-mail. Les places sont confirmées une fois payées. Un e-mail de confirmation vient de vous être envoyé.' : 'C\'est noté, ta place est réservée 🎾 On te trouve un partenaire et on t\'envoie le lien de paiement (18 €) par e-mail. Un e-mail de confirmation vient de t\'être envoyé.', true);
-        document.querySelectorAll('#fields input').forEach(i=>i.value='');
+        document.querySelectorAll('#fields input').forEach(i=>i.value=''); $('consent').checked=false;
       } else if(d.error==='full'){ msg('Désolé, il n\'y a plus assez de places.', false); }
       else { msg('Il manque des informations, vérifie le formulaire.', false); }
       render();
